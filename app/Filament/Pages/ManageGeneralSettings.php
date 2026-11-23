@@ -158,8 +158,14 @@ class ManageGeneralSettings extends Page implements HasForms
                             ->label('Brand colour')
                             ->rule('regex:/^#[0-9a-fA-F]{6}$/')
                             ->helperText('Accent colour across the public website — headlines, buttons, links, the breaking-news bar. Hover and tint shades are derived automatically.'),
+                        Forms\Components\TextInput::make('home_meta_title')
+                            ->label('Homepage meta title (SEO)')
+                            ->maxLength(120)
+                            ->helperText('Title of the homepage in the browser tab and Google results. Ideally under 60 characters. Leave empty to use “Website name — Aktuelle Nachrichten”.')
+                            ->columnSpanFull(),
                         Forms\Components\Textarea::make('site_description')
                             ->label('Default meta description (SEO)')
+                            ->helperText('Used on the homepage and on any page that has no description of its own.')
                             ->rows(2)
                             ->maxLength(255)
                             ->columnSpanFull(),

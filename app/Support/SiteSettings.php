@@ -21,6 +21,9 @@ class SiteSettings
         'site_name'        => 'News Paper',
         'site_tagline'     => 'Aktuelle Nachrichten, Analysen und Updates – den ganzen Tag.',
         'site_description' => 'Aktuelle Nachrichten, Eilmeldungen und Analysen.',
+        // Browser-tab / search-result title of the homepage. Empty falls
+        // back to "<site name> — Aktuelle Nachrichten".
+        'home_meta_title'  => '',
         'site_logo'        => '',
         'site_favicon'     => '',
         'brand_color'      => '#dc2626',

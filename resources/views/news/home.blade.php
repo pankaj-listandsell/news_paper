@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
-@section('title', \App\Support\SiteSettings::name() . ' — Aktuelle Nachrichten')
+@php $homeTitle = \App\Support\SiteSettings::get('home_meta_title') ?: (\App\Support\SiteSettings::name() . ' — Aktuelle Nachrichten'); @endphp
+@section('title', $homeTitle)
+@section('og_title', $homeTitle)
 
 @section('content')
     <h1 class="sr-only">{{ \App\Support\SiteSettings::name() }} — Aktuelle Nachrichten aus Berlin</h1>
