@@ -1,7 +1,10 @@
 @extends('layouts.app')
 
-@section('title', $category->name . ' — ' . \App\Support\SiteSettings::name())
-@section('meta_description', $category->description ?: ('Aktuelle Nachrichten und Artikel aus der Kategorie ' . $category->name . ' – ' . \App\Support\SiteSettings::name() . '.'))
+@section('title', $category->meta_title ?: ($category->name . ' — ' . \App\Support\SiteSettings::name()))
+@if ($category->meta_title)
+    @section('og_title', $category->meta_title)
+@endif
+@section('meta_description', $category->meta_description ?: $category->description ?: ('Aktuelle Nachrichten und Artikel aus der Kategorie ' . $category->name . ' – ' . \App\Support\SiteSettings::name() . '.'))
 
 @push('meta')
     <script type="application/ld+json">

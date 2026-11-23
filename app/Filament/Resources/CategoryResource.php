@@ -50,6 +50,19 @@ class CategoryResource extends Resource
                     ->default(0),
                 Forms\Components\Toggle::make('is_active')
                     ->default(true),
+                Forms\Components\Section::make('SEO')
+                    ->description('How the category page appears in Google and in link previews. Leave empty to use the defaults.')
+                    ->collapsible()
+                    ->schema([
+                        Forms\Components\TextInput::make('meta_title')
+                            ->maxLength(255)
+                            ->helperText('Browser tab and Google title. Ideally under 60 characters. Empty = “Category name — Website name”.'),
+                        Forms\Components\Textarea::make('meta_description')
+                            ->rows(2)
+                            ->maxLength(255)
+                            ->helperText('Shown under the title in Google. Ideally 140–155 characters. Empty = the description above, or a generic sentence.'),
+                    ])
+                    ->columnSpanFull(),
             ]);
     }
 
