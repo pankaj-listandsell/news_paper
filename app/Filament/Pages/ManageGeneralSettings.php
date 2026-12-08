@@ -163,6 +163,11 @@ class ManageGeneralSettings extends Page implements HasForms
                             ->maxLength(120)
                             ->helperText('Title of the homepage in the browser tab and Google results. Ideally under 60 characters. Leave empty to use “Website name — Aktuelle Nachrichten”.')
                             ->columnSpanFull(),
+                        Forms\Components\TextInput::make('home_heading')
+                            ->label('Homepage H1 heading (SEO)')
+                            ->maxLength(120)
+                            ->helperText('Main heading of the homepage. Not shown on screen, but read by Google and screen readers.')
+                            ->columnSpanFull(),
                         Forms\Components\Textarea::make('site_description')
                             ->label('Default meta description (SEO)')
                             ->helperText('Used on the homepage and on any page that has no description of its own.')
@@ -175,8 +180,8 @@ class ManageGeneralSettings extends Page implements HasForms
                     ->schema([
                         Forms\Components\Textarea::make('site_tagline')
                             ->label('About text')
-                            ->rows(2)
-                            ->maxLength(255)
+                            ->rows(4)
+                            ->maxLength(600)
                             ->columnSpanFull(),
                         Forms\Components\TextInput::make('copyright_text')
                             ->label('Copyright line')

@@ -5,7 +5,7 @@
 @section('og_title', $homeTitle)
 
 @section('content')
-    <h1 class="sr-only">{{ \App\Support\SiteSettings::name() }} — Aktuelle Nachrichten aus Berlin</h1>
+    <h1 class="sr-only">{{ \App\Support\SiteSettings::get('home_heading') ?: (\App\Support\SiteSettings::name() . ' — Aktuelle Nachrichten aus Berlin') }}</h1>
 
     {{-- Hero: featured --}}
     @if ($featured->isNotEmpty())

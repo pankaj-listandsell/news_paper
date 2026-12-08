@@ -24,6 +24,8 @@ class SiteSettings
         // Browser-tab / search-result title of the homepage. Empty falls
         // back to "<site name> — Aktuelle Nachrichten".
         'home_meta_title'  => '',
+        // H1 of the homepage (read by search engines and screen readers).
+        'home_heading'     => '',
         'site_logo'        => '',
         'site_favicon'     => '',
         'brand_color'      => '#dc2626',

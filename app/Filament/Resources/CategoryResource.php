@@ -36,8 +36,15 @@ class CategoryResource extends Resource
                     ->required()
                     ->maxLength(255)
                     ->unique(ignoreRecord: true),
+                Forms\Components\TextInput::make('heading')
+                    ->label('H1 heading')
+                    ->maxLength(255)
+                    ->helperText('The big heading on the category page. Empty = the category name.')
+                    ->columnSpanFull(),
                 Forms\Components\Textarea::make('description')
+                    ->label('Subheading')
                     ->rows(3)
+                    ->helperText('The text shown under the heading on the category page.')
                     ->columnSpanFull(),
                 Forms\Components\Select::make('user_id')
                     ->label('Author')
